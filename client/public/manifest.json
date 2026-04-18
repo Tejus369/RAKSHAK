@@ -1,0 +1,18 @@
+{
+  "name": "RAKSHAK - Guardian System",
+  "short_name": "RAKSHAK",
+  "description": "AI-powered road safety and crash detection platform",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B0E14",
+  "background_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

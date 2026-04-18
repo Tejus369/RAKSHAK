@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── BASE RESET ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  background-color: #0B0E14;
+  color: #e5e7eb;
+  overflow: hidden;
+}
+
+/* ─── CRT SCANLINE OVERLAY ─── */
+.crt-overlay {
+  position: relative;
+}
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0E14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ─── HEARTBEAT SOS BUTTON ─── */
+.sos-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 50px rgba(255,0,60,0.4); }
+  14%      { transform: scale(1.05); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.08); box-shadow: 0 0 80px rgba(255,0,60,0.7); }
+  70%      { transform: scale(1); }
+}
+
+/* ─── PULSE FAST (2x Tailwind) ─── */
+.animate-pulse-fast {
+  animation: pulse-fast 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ─── COUNTDOWN FLASH ─── */
+.countdown-bg {
+  animation: countdown-bg-flash 1s ease-in-out infinite;
+}
+
+@keyframes countdown-bg-flash {
+  0%, 100% { background-color: rgba(255, 0, 60, 0.05); }
+  50% { background-color: rgba(255, 0, 60, 0.15); }
+}
+
+/* ─── GLOW EFFECTS ─── */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3), 0 0 40px rgba(0, 229, 255, 0.1);
+}
+
+.glow-crimson {
+  box-shadow: 0 0 20px rgba(255, 0, 60, 0.3), 0 0 40px rgba(255, 0, 60, 0.1);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+}
+
+.text-glow-crimson {
+  text-shadow: 0 0 30px rgba(255, 0, 60, 0.7), 0 0 60px rgba(255, 0, 60, 0.4);
+}
+
+/* ─── SOS ACTIVE BORDER ─── */
+.sos-border-active {
+  border: 4px solid #FF003C;
+  animation: sos-border-pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes sos-border-pulse {
+  0%, 100% { border-color: #FF003C; }
+  50% { border-color: rgba(255, 0, 60, 0.3); }
+}
+
+/* ─── WAVEFORM BAR ─── */
+.waveform-bar {
+  transition: height 150ms ease-out, background-color 150ms ease-out;
+}
+
+/* ─── LABEL STYLES ─── */
+.label-text {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6B7280;
+}
+
+/* ─── RIBBON BADGE ─── */
+.ribbon-primary {
+  position: absolute;
+  top: 12px;
+  right: -8px;
+  background: #00E5FF;
+  color: #0B0E14;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 2px 12px 2px 8px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+}
+
+/* ─── NAV LINK ─── */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B7280;
+  border-left: 3px solid transparent;
+  transition: all 200ms ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: #e5e7eb;
+  background: rgba(0, 229, 255, 0.05);
+  border-left-color: rgba(0, 229, 255, 0.3);
+}
+.nav-link.active {
+  color: #00E5FF;
+  background: rgba(0, 229, 255, 0.08);
+  border-left-color: #00E5FF;
+}
+
+/* ─── STAT CARD HOVER ─── */
+.stat-card {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
